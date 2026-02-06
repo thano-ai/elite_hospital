@@ -1,0 +1,120 @@
+/* Layout wrapper for consistent page width (inner content uses max-w-[1280px]) */
+.layout-container {
+    width: 100%;
+}
+
+/* Line clamp fallback (Tailwind CDN may not include line-clamp) */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Scrollbar utilities */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar,
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+body {
+    font-family: 'Noto Sans Arabic', 'Inter', 'Noto Sans', sans-serif;
+}
+
+/* Navbar search: expand on hover and focus */
+.nav-search-bar:hover,
+.nav-search-bar:focus-within {
+    width: 18rem; /* 288px = w-72 */
+}
+
+/* RTL: put dropdown arrow on the right for all select elements */
+[dir="rtl"] select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2360758a' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem;
+}
+[dir="rtl"] select:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%230d7ff2' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+}
+.dark [dir="rtl"] select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239ba8b8' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+}
+.dark [dir="rtl"] select:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%230d7ff2' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+}
+
+/* Hide native date/time input icons (use custom picker instead) */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+input[type="date"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit {
+    display: block;
+}
+input[type="date"]::-webkit-inner-spin-button,
+input[type="time"]::-webkit-inner-spin-button {
+    display: none;
+}
+input[type="time"]::-webkit-clear-button {
+    display: none;
+}
+@supports (-moz-appearance: none) {
+    input[type="date"],
+    input[type="time"] {
+        -moz-appearance: none;
+        appearance: none;
+    }
+}
+
+/* Soft section reveal animation (scroll-triggered) */
+.section-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.section-reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Optional stagger for children (e.g. cards in a grid) */
+.section-reveal.stagger-children .stagger-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.section-reveal.in-view.stagger-children .stagger-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+.section-reveal.stagger-children .stagger-item:nth-child(1) { transition-delay: 0.05s; }
+.section-reveal.stagger-children .stagger-item:nth-child(2) { transition-delay: 0.1s; }
+.section-reveal.stagger-children .stagger-item:nth-child(3) { transition-delay: 0.15s; }
+.section-reveal.stagger-children .stagger-item:nth-child(4) { transition-delay: 0.2s; }
+.section-reveal.stagger-children .stagger-item:nth-child(5) { transition-delay: 0.25s; }
+.section-reveal.stagger-children .stagger-item:nth-child(6) { transition-delay: 0.3s; }
+.section-reveal.stagger-children .stagger-item:nth-child(7) { transition-delay: 0.35s; }
+.section-reveal.stagger-children .stagger-item:nth-child(8) { transition-delay: 0.4s; }
+.section-reveal.stagger-children .stagger-item:nth-child(n+9) { transition-delay: 0.45s; }
