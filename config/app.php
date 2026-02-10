@@ -41,6 +41,7 @@ return [
         Illuminate\View\ViewServiceProvider::class,
         App\Providers\AppServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
+        App\Providers\Filament\AdminPanelProvider::class,
     ],
     'aliases' => Facade::defaultAliases()->merge([
         // custom aliases

@@ -1,0 +1,183 @@
+/**
+ * Filament admin – hospital site colors & RTL-safe layout
+ * Primary: #0d7ff2 | BG: #f5f7f8 / #101922 | Surface: #fff / #1c2a36
+ */
+
+/* ---- 1. Body only: font and background (do not touch layout) ---- */
+.fi-body {
+    font-family: 'Noto Sans Arabic', 'Inter', 'Noto Sans', sans-serif !important;
+    background-color: #f5f7f8 !important;
+}
+
+.dark .fi-body {
+    background-color: #101922 !important;
+}
+
+/* ---- 2. Login / simple auth: background and card ---- */
+.fi-simple-layout {
+    background-color: #f5f7f8 !important;
+}
+
+.dark .fi-simple-layout {
+    background-color: #101922 !important;
+}
+
+.fi-simple-main {
+    background-color: #ffffff !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05) !important;
+    border: 1px solid #e5e7eb !important;
+}
+
+.dark .fi-simple-main {
+    background-color: #1c2a36 !important;
+    border-color: #2a3b4d !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ---- 3. Sidebar & topbar: surfaces only, no layout change ---- */
+.fi-sidebar {
+    background-color: #ffffff !important;
+    border-inline-end: 1px solid #e5e7eb !important;
+}
+
+.dark .fi-sidebar {
+    background-color: #1c2a36 !important;
+    border-inline-end-color: #2a3b4d !important;
+}
+
+.fi-sidebar-header {
+    background-color: #ffffff !important;
+}
+
+.dark .fi-sidebar-header {
+    background-color: #1c2a36 !important;
+}
+
+.fi-topbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+.dark .fi-topbar {
+    background-color: #1c2a36 !important;
+    border-bottom-color: #2a3b4d !important;
+}
+
+/* ---- 4. Icon placement & RTL: keep Filament layout intact ---- */
+/* Sidebar nav item: flex row, icon + label; RTL-safe (keep Filament justify) */
+.fi-sidebar-item-button {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    text-align: start !important;
+}
+
+/* Icon must not shrink and must keep size */
+.fi-sidebar-item-icon,
+.fi-topbar-item-icon,
+.fi-icon-btn-icon,
+.fi-icon-btn svg,
+.fi-icon-btn-icon svg,
+[class*="fi-sidebar-item-icon"] svg,
+[class*="fi-topbar-item-icon"] svg {
+    flex-shrink: 0 !important;
+    display: block !important;
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+}
+
+.fi-topbar-item-icon,
+.fi-topbar-item-icon svg {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+}
+
+.fi-icon-btn-icon.h-4.w-4,
+.fi-icon-btn-icon.h-4.w-4 svg {
+    width: 1rem !important;
+    height: 1rem !important;
+}
+
+.fi-icon-btn-icon.h-5.w-5,
+.fi-icon-btn-icon.h-5.w-5 svg {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+}
+
+.fi-icon-btn-icon.h-6.w-6,
+.fi-icon-btn-icon.h-6.w-6 svg {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+}
+
+/* Label takes remaining space and truncates */
+.fi-sidebar-item-label {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* Topbar item: same idea */
+.fi-topbar-item-button {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+}
+
+/* ---- 5. Layout containers: no overflow or flex break ---- */
+.fi-layout {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    min-height: 100vh !important;
+    width: 100% !important;
+}
+
+.fi-main-ctn {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+}
+
+.fi-main {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+/* ---- 6. Simple page (login) heading/labels: font only ---- */
+.fi-simple-page h1,
+.fi-simple-page h2,
+.fi-section-header-ctn {
+    font-family: 'Noto Sans Arabic', 'Inter', 'Noto Sans', sans-serif !important;
+}
+
+/* ---- 7. Primary button hover ---- */
+.fi-btn-primary:hover:not(:disabled),
+.fi-btn-primary:focus:not(:disabled) {
+    filter: brightness(0.95);
+}
+
+/* ---- 8. Login form & simple page: ensure inputs and buttons align ---- */
+.fi-simple-main form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+}
+
+.fi-simple-main [type='email'],
+.fi-simple-main [type='password'],
+.fi-simple-main [type='text'] {
+    font-family: 'Noto Sans Arabic', 'Inter', 'Noto Sans', sans-serif !important;
+}
+
+/* Logo in sidebar: keep block and size */
+.fi-sidebar-header a,
+.fi-logo {
+    display: flex !important;
+    align-items: center !important;
+}
