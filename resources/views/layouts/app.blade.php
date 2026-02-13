@@ -1,6 +1,14 @@
 <!DOCTYPE html>
-<html class="light" dir="rtl" lang="ar">
+<html dir="rtl" lang="ar">
 <head>
+    <script>
+        (function() {
+            var stored = localStorage.getItem('theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var isDark = stored === 'dark' || (!stored && prefersDark);
+            document.documentElement.classList.toggle('dark', isDark);
+        })();
+    </script>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>@yield('title', 'مستشفى النخبة') - مستشفى النخبة</title>

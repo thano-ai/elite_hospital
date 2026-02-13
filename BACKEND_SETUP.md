@@ -2,9 +2,9 @@
 
 ## ما تم إضافته
 
-- **قاعدة البيانات:** جداول `users`, `doctors`, `services`, `appointments`, `contact_messages`, `blog_posts`, `newsletter_subscribers`
-- **النماذج (Models):** `User`, `Doctor`, `Service`, `Appointment`, `ContactMessage`, `BlogPost`, `NewsletterSubscriber`
-- **Seeders:** بيانات أولية للأطباء والخدمات
+- **قاعدة البيانات:** جداول `users`, `doctors`, `services`, `appointments`, `contact_messages`, `blog_posts`, `newsletter_subscribers`, `site_settings`, `testimonials`, `tags`, `sidebar_recommendations`
+- **النماذج (Models):** `User`, `Doctor`, `Service`, `Appointment`, `ContactMessage`, `BlogPost`, `NewsletterSubscriber`, `SiteSetting`, `Testimonial`, `Tag`, `SidebarRecommendation`
+- **Seeders:** بيانات أولية شاملة (أطباء، خدمات، إعدادات الموقع، آراء المرضى، وسوم، توصيات مدونة، مواعيد، رسائل، مقالات، مشتركو النشرة). **راجع docs/SEED_AND_CUSTOMIZATION.md** للتفاصيل وترتيب التشغيل.
 
 ## الخطوات (شغّلها من مجلد المشروع)
 
@@ -41,6 +41,8 @@ php artisan migrate
 php artisan db:seed
 ```
 
+هذا يملأ: الأطباء، الخدمات، إعدادات الموقع، آراء المرضى، وسوم وتوصيات المدونة، مواعيد، رسائل تواصل، مقالات مدونة، ومشتركو النشرة. للتفاصيل والأوامر البديلة راجع **docs/SEED_AND_CUSTOMIZATION.md**.
+
 ### 4. تثبيت Filament
 
 ```bash
@@ -58,23 +60,18 @@ php artisan make:filament-user
 
 أدخل الاسم، البريد، وكلمة المرور. هذا المستخدم يستخدمه لتسجيل الدخول إلى `/admin`.
 
-### 6. إنشاء موارد Filament (CRUD) للجداول
+### 6. موارد Filament (CRUD) والتخصيص
 
-```bash
-php artisan make:filament-resource Doctor --generate
-php artisan make:filament-resource Service --generate
-php artisan make:filament-resource Appointment --generate
-php artisan make:filament-resource ContactMessage --generate
-php artisan make:filament-resource BlogPost --generate
-php artisan make:filament-resource NewsletterSubscriber --generate
-```
+الموارد الجاهزة في المشروع تشمل: الأطباء، الخدمات، المواعيد، رسائل التواصل، المدونة، مشتركو النشرة، **آراء المرضى**، **الوسوم**، **توصيات المدونة**. بالإضافة إلى صفحة **إعدادات الموقع** (من قائمة الإعدادات) لتعديل نصوص الصفحة الرئيسية، من نحن، اتصل بنا، والمدونة دون لمس الكود.
 
-الخيار `--generate` يملأ الحقول تلقائياً من النموذج. يمكنك بعدها تخصيص النماذج في `app/Filament/Resources/`.
+- **لوحة التحكم:** `http://localhost:8000/admin`
+- **تخصيص النصوص والإحصائيات وبيانات الاتصال:** الإعدادات ← إعدادات الموقع.
+- **تفاصيل بيانات البذور وكل ما يمكن تخصيصه من الداشبورد:** **docs/SEED_AND_CUSTOMIZATION.md**.
 
 ## بعد الإعداد
 
 - **لوحة التحكم:** افتح المتصفح على `http://localhost:8000/admin` (بعد `php artisan serve`).
-- **ربط الموقع الأمامي:** في `PageController` أو الـ views استبدل البيانات الثابتة بـ `Doctor::orderBy('sort_order')->get()` و `Service::orderBy('sort_order')->get()` وغيرها حسب الحاجة.
+- **الموقع الأمامي:** يعرض البيانات من قاعدة البيانات والإعدادات؛ يمكنك تغيير كل المحتوى من لوحة التحكم (إعدادات الموقع + موارد CRUD).
 
 ## ملاحظات
 

@@ -16,7 +16,17 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div class="bg-white dark:bg-[#1a202c] rounded-3xl shadow-xl border border-[#f0f2f5] dark:border-gray-700 p-8">
                 <h2 class="text-2xl font-bold text-[#111418] dark:text-white mb-6">أرسل لنا رسالة</h2>
-                <form action="#" method="post" class="space-y-4">
+                @if(session('success'))
+                <div class="mb-6 p-4 rounded-xl bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 text-sm">{{ session('success') }}</div>
+                @endif
+                @if($errors->any())
+                <div class="mb-6 p-4 rounded-xl bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200 text-sm">
+                    <ul class="list-disc list-inside space-y-1">
+                        @foreach($errors->all() as $err) <li>{{ $err }}</li> @endforeach
+                    </ul>
+                </div>
+                @endif
+                <form action="{{ route('contact.store') }}" method="post" class="space-y-4">
                     @csrf
                     <div>
                         <label class="block text-sm font-medium text-[#111418] dark:text-white mb-2">الاسم</label>
@@ -38,21 +48,21 @@
                     <i class="bi bi-geo-alt text-primary text-3xl"></i>
                     <div>
                         <h3 class="font-bold text-lg text-[#111418] dark:text-white mb-1">العنوان</h3>
-                        <p class="text-[#60758a] dark:text-gray-400">شارع الملك فهد، حي النخيل، الرياض، المملكة العربية السعودية</p>
+                        <p class="text-[#60758a] dark:text-gray-400">{{ \App\Models\SiteSetting::get('contact_address', 'شارع الملك فهد، حي النخيل، الرياض') }}</p>
                     </div>
                 </div>
                 <div class="flex gap-4 p-6 rounded-2xl bg-white dark:bg-[#1a202c] border border-[#f0f2f5] dark:border-gray-700">
                     <i class="bi bi-telephone text-primary text-3xl"></i>
                     <div>
                         <h3 class="font-bold text-lg text-[#111418] dark:text-white mb-1">الهاتف</h3>
-                        <p class="text-[#60758a] dark:text-gray-400 ltr" dir="ltr">+966 11 123 4567</p>
+                        <p class="text-[#60758a] dark:text-gray-400 ltr" dir="ltr">{{ \App\Models\SiteSetting::get('contact_phone', '+966 11 123 4567') }}</p>
                     </div>
                 </div>
                 <div class="flex gap-4 p-6 rounded-2xl bg-white dark:bg-[#1a202c] border border-[#f0f2f5] dark:border-gray-700">
                     <i class="bi bi-envelope text-primary text-3xl"></i>
                     <div>
                         <h3 class="font-bold text-lg text-[#111418] dark:text-white mb-1">البريد الإلكتروني</h3>
-                        <p class="text-[#60758a] dark:text-gray-400">info@elitehospital.sa</p>
+                        <p class="text-[#60758a] dark:text-gray-400">{{ \App\Models\SiteSetting::get('contact_email', 'info@elitehospital.sa') }}</p>
                     </div>
                 </div>
             </div>

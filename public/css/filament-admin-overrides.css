@@ -39,29 +39,97 @@
 .fi-sidebar {
     background-color: #ffffff !important;
     border-inline-end: 1px solid #e5e7eb !important;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.04) !important;
 }
 
 .dark .fi-sidebar {
     background-color: #1c2a36 !important;
     border-inline-end-color: #2a3b4d !important;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15) !important;
 }
 
 .fi-sidebar-header {
     background-color: #ffffff !important;
+    padding: 1rem 1.25rem !important;
+    border-bottom: 1px solid #e5e7eb !important;
 }
 
 .dark .fi-sidebar-header {
     background-color: #1c2a36 !important;
+    border-bottom-color: #2a3b4d !important;
 }
 
+/* Topbar: same height as sidebar logo section (h-16 = 4rem) */
 .fi-topbar {
     background-color: #ffffff !important;
     border-bottom: 1px solid #e5e7eb !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+    min-height: 4rem !important;
+    padding-inline: 1rem !important;
+}
+
+.fi-topbar nav {
+    height: 4rem !important;
+    min-height: 4rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.dark .fi-topbar nav {
+    background-color: #1c2a36 !important;
+    box-shadow: none !important;
 }
 
 .dark .fi-topbar {
     background-color: #1c2a36 !important;
     border-bottom-color: #2a3b4d !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Topbar: compact search bar */
+.fi-global-search,
+.fi-global-search-field {
+    max-width: 12rem !important;
+}
+
+.fi-global-search .fi-input-wrp,
+.fi-global-search input {
+    height: 2rem !important;
+    min-height: 2rem !important;
+    font-size: 0.8125rem !important;
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+}
+
+.fi-global-search .fi-input-wrp {
+    border-radius: 0.5rem !important;
+}
+
+/* Topbar: theme switcher and icons alignment */
+.fi-topbar .fi-topbar-theme-switcher {
+    flex-shrink: 0;
+}
+
+/* Hide theme switcher inside user dropdown (we have it in topbar) */
+.fi-user-menu .fi-theme-switcher {
+    display: none !important;
+}
+
+/* Topbar: compact user avatar and notification bell */
+.fi-topbar [data-slot="trigger"] .fi-avatar,
+.fi-topbar .fi-user-menu button .fi-avatar {
+    width: 2rem !important;
+    height: 2rem !important;
+    font-size: 0.75rem !important;
+}
+
+.fi-topbar .fi-icon-btn,
+.fi-topbar button.fi-icon-btn {
+    width: 2rem !important;
+    height: 2rem !important;
+    padding: 0 !important;
 }
 
 /* ---- 4. Icon placement & RTL: keep Filament layout intact ---- */
@@ -72,6 +140,28 @@
     align-items: center !important;
     gap: 0.75rem !important;
     text-align: start !important;
+    border-radius: 0.5rem !important;
+    padding: 0.625rem 0.875rem !important;
+    margin-inline: 0.5rem !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.fi-sidebar-item-button:hover {
+    background-color: rgba(13, 127, 242, 0.08) !important;
+}
+
+.fi-sidebar-item-button.fi-active {
+    background-color: rgba(13, 127, 242, 0.12) !important;
+    color: #0d7ff2 !important;
+}
+
+.dark .fi-sidebar-item-button:hover {
+    background-color: rgba(13, 127, 242, 0.12) !important;
+}
+
+.dark .fi-sidebar-item-button.fi-active {
+    background-color: rgba(13, 127, 242, 0.2) !important;
+    color: #60a5fa !important;
 }
 
 /* Icon must not shrink and must keep size */
@@ -180,4 +270,113 @@
 .fi-logo {
     display: flex !important;
     align-items: center !important;
+}
+
+/* ---- 9. Navbar (topbar) enhancements: brand and actions ---- */
+.fi-topbar .fi-logo,
+.fi-topbar [data-slot="logo"] {
+    font-weight: 700 !important;
+    font-size: 1.125rem !important;
+    letter-spacing: -0.02em !important;
+}
+
+.fi-topbar-item-button {
+    border-radius: 0.5rem !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.fi-topbar-item-button:hover {
+    background-color: rgba(13, 127, 242, 0.08) !important;
+}
+
+.dark .fi-topbar-item-button:hover {
+    background-color: rgba(13, 127, 242, 0.15) !important;
+}
+
+/* ---- 10. Dashboard (home) enhancements ---- */
+.fi-main {
+    padding: 1.5rem 2rem !important;
+}
+
+@media (max-width: 1023px) {
+    .fi-main {
+        padding: 1rem !important;
+    }
+}
+
+.fi-header {
+    margin-bottom: 1.5rem !important;
+}
+
+.fi-header-heading {
+    font-family: 'Noto Sans Arabic', 'Inter', 'Noto Sans', sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 1.5rem !important;
+    letter-spacing: -0.025em !important;
+}
+
+/* Dashboard and widget cards: cleaner look */
+.fi-wi-stats-overview-stats,
+[class*="fi-wi-"] {
+    gap: 1rem !important;
+}
+
+.fi-wi-stats-overview-stat,
+.fi-fo-section-content-ctn,
+[data-stats-overview-stat] {
+    border-radius: 1rem !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.dark .fi-wi-stats-overview-stat,
+.dark .fi-fo-section-content-ctn,
+.dark [data-stats-overview-stat] {
+    border-color: #2a3b4d !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+.fi-wi-stats-overview-stat:hover,
+[data-stats-overview-stat]:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark .fi-wi-stats-overview-stat:hover,
+.dark [data-stats-overview-stat]:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* ---- 11. Profile page enhancements ---- */
+.fi-simple-page {
+    max-width: 42rem !important;
+    margin-inline: auto !important;
+}
+
+.fi-simple-page h1,
+.fi-simple-page h2 {
+    font-weight: 700 !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.fi-simple-main .fi-section-content-ctn {
+    border-radius: 0.75rem !important;
+    padding: 1.25rem !important;
+}
+
+/* Profile: avatar / header area if present */
+.fi-simple-page .fi-header-heading {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+}
+
+/* Form sections on profile: spacing and borders */
+.fi-simple-main section + section {
+    margin-top: 1.5rem !important;
+}
+
+.fi-simple-main .fi-fo-field-wrp {
+    margin-bottom: 0.25rem !important;
 }

@@ -11,6 +11,14 @@ class DatabaseSeeder extends Seeder
         $this->call([
             DoctorSeeder::class,
             ServiceSeeder::class,
+            SiteSettingSeeder::class,
+            TestimonialSeeder::class,
+            TagSeeder::class,
+            SidebarRecommendationSeeder::class,
+            AppointmentSeeder::class,
+            ContactMessageSeeder::class,
+            BlogPostSeeder::class,
+            NewsletterSubscriberSeeder::class,
         ]);
     }
 }

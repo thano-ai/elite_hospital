@@ -25,7 +25,11 @@
             </label>
         </div>
     </div>
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-3">
+        <button type="button" id="theme-toggle" aria-label="تبديل الوضع الليلي" class="size-10 rounded-xl flex items-center justify-center text-[#111418] dark:text-white hover:bg-[#f0f2f5] dark:hover:bg-[#2d3748] transition-colors">
+            <i class="bi bi-moon-stars-fill dark:hidden text-lg"></i>
+            <i class="bi bi-sun-fill hidden dark:inline text-lg"></i>
+        </button>
         <a href="{{ route('booking') }}" class="hidden lg:flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary hover:bg-primary/90 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em] text-center">
             <span class="truncate">حجز موعد</span>
         </a>
@@ -34,3 +38,14 @@
         </button>
     </div>
 </header>
+<script>
+(function() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function() {
+        var html = document.documentElement;
+        var isDark = html.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+})();
+</script>

@@ -37,21 +37,18 @@
         </nav>
         <h2 class="text-2xl font-bold text-[#111418] dark:text-white mb-6">تصفح حسب القسم</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-20">
-            @foreach([
-                ['icon' => 'heart-pulse', 'title' => 'مركز القلب والأوعية الدموية', 'desc' => 'رعاية متكاملة للقلب تشمل التشخيص الدقيق، القسطرة القلبية، وجراحات القلب المفتوح بأحدث التقنيات العالمية.'],
-                ['icon' => 'person-walking', 'title' => 'جراحة العظام والمفاصل', 'desc' => 'علاج الكسور والمفاصل والعمود الفقري بأيدي أمهر الجراحين وأحدث الأجهزة.'],
-                ['icon' => 'heart', 'title' => 'طب الأطفال', 'desc' => 'بيئة آمنة وودودة لأطفالكم مع رعاية متخصصة لحديثي الولادة.'],
-                ['icon' => 'activity', 'title' => 'طب الأعصاب', 'desc' => 'تشخيص وعلاج دقيق لاضطرابات الجهاز العصبي بأحدث الأجهزة.'],
-            ] as $svc)
+            @forelse($services as $svc)
             <div class="group relative bg-white dark:bg-[#23303d] rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#f0f2f5] dark:border-[#2a3844] hover:-translate-y-1">
                 <div class="size-14 rounded-2xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary mb-6">
-                    <i class="bi bi-{{ $svc['icon'] }} text-3xl"></i>
+                    <i class="bi bi-{{ $svc->icon ?: 'heart-pulse' }} text-3xl"></i>
                 </div>
-                <h3 class="text-xl font-bold text-[#111418] dark:text-white mb-3">{{ $svc['title'] }}</h3>
-                <p class="text-[#60758a] dark:text-gray-400 text-sm leading-relaxed">{{ $svc['desc'] }}</p>
+                <h3 class="text-xl font-bold text-[#111418] dark:text-white mb-3">{{ $svc->title_ar }}</h3>
+                <p class="text-[#60758a] dark:text-gray-400 text-sm leading-relaxed">{{ $svc->description_ar }}</p>
                 <a class="inline-flex items-center text-primary font-bold text-sm hover:gap-2 transition-all mt-4" href="{{ route('booking') }}">عرض التفاصيل <i class="bi bi-arrow-left text-lg mr-1"></i></a>
             </div>
-            @endforeach
+            @empty
+            <p class="text-[#60758a] col-span-full text-center py-12">لا توجد خدمات معروضة حالياً.</p>
+            @endforelse
         </div>
     </div>
 </main>

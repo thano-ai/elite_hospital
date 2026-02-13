@@ -276,26 +276,33 @@ span.flatpickr-weekday {
     </div>
     <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div class="lg:col-span-2 bg-surface-light dark:bg-surface-dark rounded-3xl border border-[#f0f2f5] dark:border-[#2a3b4d] p-6 md:p-8 shadow-sm">
-            <form id="booking-form" action="{{ route('home') }}" method="get">
+            @if($errors->any())
+            <div class="mb-6 p-4 rounded-xl bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200 text-sm">
+                <ul class="list-disc list-inside space-y-1">
+                    @foreach($errors->all() as $err) <li>{{ $err }}</li> @endforeach
+                </ul>
+            </div>
+            @endif
+            <form id="booking-form" action="{{ route('booking.store') }}" method="post">
+                @csrf
                 <!-- Step 1 -->
                 <div id="booking-step-1" class="booking-step space-y-5">
                     <h2 class="text-xl font-bold text-text-main dark:text-white mb-6">بيانات المريض والتخصص</h2>
                     <div>
                         <label class="block text-sm font-medium text-text-main dark:text-white mb-2">الاسم الكامل</label>
-                        <input type="text" name="name" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] px-4 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans" placeholder="أدخل الاسم الكامل" required>
+                        <input type="text" name="patient_name" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] px-4 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans" placeholder="أدخل الاسم الكامل" value="{{ old('patient_name') }}" required>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-text-main dark:text-white mb-2">رقم الهاتف</label>
-                        <input type="tel" name="phone" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] px-4 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans" placeholder="05xxxxxxxx" required>
+                        <input type="tel" name="patient_phone" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] px-4 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans" placeholder="05xxxxxxxx" value="{{ old('patient_phone') }}" required>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">التخصص</label>
-                        <select name="specialty" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] px-4 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans">
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">الخدمة / التخصص</label>
+                        <select name="service_id" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] px-4 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans">
                             <option value="">اختر التخصص</option>
-                            <option>القلب والأوعية الدموية</option>
-                            <option>جراحة العظام</option>
-                            <option>طب الأطفال</option>
-                            <option>طب الأعصاب</option>
+                            @foreach($services as $s)
+                            <option value="{{ $s->id }}" {{ old('service_id') == $s->id ? 'selected' : '' }}>{{ $s->title_ar }}</option>
+                            @endforeach
                         </select>
                     </div>
                     <div class="pt-2">
@@ -307,29 +314,32 @@ span.flatpickr-weekday {
                     <h2 class="text-xl font-bold text-text-main dark:text-white mb-6">اختر الطبيب والوقت</h2>
                     <div>
                         <label class="block text-sm font-medium text-text-main dark:text-white mb-2">الطبيب</label>
-                        <select name="doctor" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] px-4 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans">
+                        <select name="doctor_id" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] px-4 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans">
                             <option value="">اختر الطبيب</option>
-                            <option>د. أحمد المنصور</option>
-                            <option>د. ليلى العلي</option>
-                            <option>د. خالد السعيد</option>
-                            <option>د. نورة فهد</option>
+                            @foreach($doctors as $d)
+                            <option value="{{ $d->id }}" {{ old('doctor_id') == $d->id ? 'selected' : '' }}>{{ $d->name_ar }}</option>
+                            @endforeach
                         </select>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-medium text-text-main dark:text-white mb-2">التاريخ</label>
                             <div class="relative">
-                                <input type="text" name="date" id="booking-date" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] pl-4 pr-11 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans" placeholder="اختر التاريخ" readonly>
+                                <input type="text" name="appointment_date" id="booking-date" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] pl-4 pr-11 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans" placeholder="اختر التاريخ" value="{{ old('appointment_date') }}" readonly>
                                 <span class="absolute top-1/2 -translate-y-1/2 right-3 text-text-secondary dark:text-gray-400 pointer-events-none" aria-hidden="true"><i class="bi bi-calendar3 text-lg"></i></span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-text-main dark:text-white mb-2">الوقت</label>
                             <div class="relative">
-                                <input type="text" name="time" id="booking-time" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] pl-4 pr-11 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans" placeholder="اختر الوقت" readonly>
+                                <input type="text" name="appointment_time" id="booking-time" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] pl-4 pr-11 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent font-sans" placeholder="اختر الوقت" value="{{ old('appointment_time') }}" readonly>
                                 <span class="absolute top-1/2 -translate-y-1/2 right-3 text-text-secondary dark:text-gray-400 pointer-events-none" aria-hidden="true"><i class="bi bi-clock text-lg"></i></span>
                             </div>
                         </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-main dark:text-white mb-2">ملاحظات (اختياري)</label>
+                        <textarea name="notes" rows="2" class="w-full rounded-xl border border-[#e5e7eb] dark:border-gray-600 bg-white dark:bg-[#101922] px-4 py-3 text-text-main dark:text-white focus:ring-2 focus:ring-primary font-sans" placeholder="أي ملاحظات">{{ old('notes') }}</textarea>
                     </div>
                     <div class="flex flex-wrap gap-3 pt-2">
                         <button type="button" id="btn-back" class="rounded-xl border-2 border-[#e5e7eb] dark:border-gray-600 text-text-main dark:text-white hover:bg-gray-100 dark:hover:bg-[#2a3b4d] font-bold py-3 px-6 transition-colors font-sans">السابق</button>
@@ -425,25 +435,23 @@ span.flatpickr-weekday {
     }
 
     btnNext.addEventListener('click', function() {
-        var name = form.querySelector('input[name="name"]');
-        var phone = form.querySelector('input[name="phone"]');
-        var specialty = form.querySelector('select[name="specialty"]');
+        var name = form.querySelector('input[name="patient_name"]');
+        var phone = form.querySelector('input[name="patient_phone"]');
+        var service = form.querySelector('select[name="service_id"]');
         if (name && !name.value.trim()) { name.focus(); return; }
         if (phone && !phone.value.trim()) { phone.focus(); return; }
-        if (specialty && !specialty.value) { specialty.focus(); return; }
         goToStep(2);
     });
     if (btnBack) btnBack.addEventListener('click', function() { goToStep(1); });
 
     form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        var doctor = form.querySelector('select[name="doctor"]');
+        var doctor = form.querySelector('select[name="doctor_id"]');
         var dateInput = document.getElementById('booking-date');
         var timeInput = document.getElementById('booking-time');
-        if (doctor && !doctor.value) { goToStep(2); doctor.focus(); return; }
-        if (dateInput && !dateInput.value) { goToStep(2); dateInput.focus(); return; }
-        if (timeInput && !timeInput.value) { goToStep(2); timeInput.focus(); return; }
-        showSuccessDialog();
+        if (doctor && !doctor.value) { e.preventDefault(); goToStep(2); doctor.focus(); return; }
+        if (dateInput && !dateInput.value) { e.preventDefault(); goToStep(2); dateInput.focus(); return; }
+        if (timeInput && !timeInput.value) { e.preventDefault(); goToStep(2); timeInput.focus(); return; }
+        // Allow form to submit to server
     });
 
     function updateSummary() {
@@ -455,14 +463,14 @@ span.flatpickr-weekday {
         var doctorEl = document.getElementById('summary-doctor');
         var dateEl = document.getElementById('summary-date');
         var timeEl = document.getElementById('summary-time');
-        if (nameEl) nameEl.textContent = getVal(form.querySelector('input[name="name"]'));
-        if (phoneEl) phoneEl.textContent = getVal(form.querySelector('input[name="phone"]'));
-        if (specialtyEl) specialtyEl.textContent = getSelectText(form.querySelector('select[name="specialty"]'));
-        if (doctorEl) doctorEl.textContent = getSelectText(form.querySelector('select[name="doctor"]'));
+        if (nameEl) nameEl.textContent = getVal(form.querySelector('input[name="patient_name"]'));
+        if (phoneEl) phoneEl.textContent = getVal(form.querySelector('input[name="patient_phone"]'));
+        if (specialtyEl) specialtyEl.textContent = getSelectText(form.querySelector('select[name="service_id"]'));
+        if (doctorEl) doctorEl.textContent = getSelectText(form.querySelector('select[name="doctor_id"]'));
         if (dateEl) dateEl.textContent = getVal(document.getElementById('booking-date'));
         if (timeEl) timeEl.textContent = getVal(document.getElementById('booking-time'));
     }
-    form.querySelectorAll('input, select').forEach(function(el) { el.addEventListener('change', updateSummary); el.addEventListener('input', updateSummary); });
+    form.querySelectorAll('input, select, textarea').forEach(function(el) { el.addEventListener('change', updateSummary); el.addEventListener('input', updateSummary); });
     updateSummary();
 
     if (typeof flatpickr !== 'undefined') {
@@ -486,6 +494,9 @@ span.flatpickr-weekday {
             position: 'auto'
         });
     }
+    @if(session('booking_success'))
+    document.addEventListener('DOMContentLoaded', function() { showSuccessDialog(); });
+    @endif
 })();
 </script>
 @endpush

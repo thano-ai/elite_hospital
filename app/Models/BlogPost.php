@@ -14,10 +14,12 @@ class BlogPost extends Model
         'category_ar',
         'author_name',
         'published_at',
+        'read_count',
     ];
 
     protected $casts = [
         'published_at' => 'datetime',
+        'read_count' => 'integer',
     ];
 
     public function scopePublished($query)

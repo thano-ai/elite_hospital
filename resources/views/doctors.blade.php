@@ -27,16 +27,12 @@
     <section class="section-reveal px-4 py-8 lg:px-20 lg:py-12">
         <div class="mx-auto max-w-[1200px]">
             <h2 class="text-2xl font-bold text-[#111418] dark:text-white mb-2">قائمة الأطباء</h2>
-            <p class="text-gray-500 text-sm mb-6">يوجد ٤٢ طبيب متاح في هذا التخصص</p>
+            <p class="text-gray-500 text-sm mb-6">{{ $doctors->count() }} طبيب متاح</p>
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                @foreach([
-                    ['img' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuALlj8Flq4UZGr3gBWToJEkS7HGzuIl7uBCVWl2MNuUhmzfBAzY7nPzOd_I2ciHLbcXA_8c-hGZ_e23PDyuEZhZnm_XQxuD9AVOTWm5O2lyIMq6uegBbsMzWcEGIz1F2mpa4p8nJfHdC3W5FdF9o-GrlNw7q6F5tZRBh980-H3ltEZfCHszK5z5_jvmVwAkz1txAqu7lbLBMCdsKijrq7WBODGAWRpvuxhVRwjr_-xywQ2TYToxGV8BUJ_uT5t37EzUl9ikSP5UTrY', 'name' => 'د. أحمد المنصور', 'spec' => 'استشاري جراحة القلب', 'dept' => 'القلب والأوعية'],
-                    ['img' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuC03qNgG_PyGbbpaVCEJfHn96WuTZ-nvmYN99o1h4v_XThXYXxWUxXEVjAxjG91efdoD8S2B003FfulxgWCGEm_I9GxxSMGvyV8UeT12XCB3taENSHslRQN3EaB4E_-tCSwkQzugvyLrbEV3TB1qM2XF0YHp3ib9oJK_bJZVDzciN-krWt4wEq2XO_0C_TTPWtNs4PUXIM-csGdUlIrqqtTSEGzcpUGD2c7pm07OHcDhl37R9LYxnifu2Ofci9hHKc_KR9CDuMxTG0', 'name' => 'د. سارة العمري', 'spec' => 'استشارية أطفال', 'dept' => 'الأطفال'],
-                    ['img' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuA8ZLpCEs5jRfhcCd2fXvnHEfY334Th_CAuuEnvwbYs9OcF4WBQK4YqR6bVXh8nYWPVNT2uLITGNprHOJJ2933YOt8nwOEJQL6a4PKM5AsUwkdV3AD5aPivwOP8_-z1w_1f14PLvbo5I2uVEEaAySoqSa6M24RTe1XtjYTBTNM1xkt2-1vIEwugg35lbnkbV-tpQRXYclI8zDS6ZitdaGhyC0MM-gXBmye-ul4m0SLqXDRNJvJaDSr5MYxEr5u5b3RfBzLZkiqo1fw', 'name' => 'د. خالد السعيد', 'spec' => 'جراحة عامة', 'dept' => 'العظام والمفاصل'],
-                ] as $doc)
+                @forelse($doctors as $doc)
                 <div class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-gray-800 border border-transparent hover:border-primary/20">
                     <div class="relative aspect-[4/5] w-full overflow-hidden bg-gray-100">
-                        <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style="background-image: url('{{ $doc['img'] }}');"></div>
+                        <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style="background-image: url('{{ $doc->image ? asset('storage/' . $doc->image) : 'https://lh3.googleusercontent.com/aida-public/AB6AXuA8ZLpCEs5jRfhcCd2fXvnHEfY334Th_CAuuEnvwbYs9OcF4WBQK4YqR6bVXh8nYWPVNT2uLITGNprHOJJ2933YOt8nwOEJQL6a4PKM5AsUwkdV3AD5aPivwOP8_-z1w_1f14PLvbo5I2uVEEaAySoqSa6M24RTe1XtjYTBTNM1xkt2-1vIEwugg35lbnkbV-tpQRXYclI8zDS6ZitdaGhyC0MM-gXBmye-ul4m0SLqXDRNJvJaDSr5MYxEr5u5b3RfBzLZkiqo1fw' }}');"></div>
                         <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
                             <div class="flex items-center gap-1 text-white">
                                 <i class="bi bi-star-fill text-lg text-yellow-400"></i>
@@ -46,13 +42,15 @@
                         </div>
                     </div>
                     <div class="flex flex-1 flex-col p-4">
-                        <span class="rounded bg-blue-50 px-2 py-1 text-xs font-semibold text-primary dark:bg-blue-900/30 dark:text-blue-300 mb-2">{{ $doc['dept'] }}</span>
-                        <h3 class="text-lg font-bold text-[#111418] dark:text-white">{{ $doc['name'] }}</h3>
-                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ $doc['spec'] }}</p>
+                        <span class="rounded bg-blue-50 px-2 py-1 text-xs font-semibold text-primary dark:bg-blue-900/30 dark:text-blue-300 mb-2">{{ $doc->specialty_ar }}</span>
+                        <h3 class="text-lg font-bold text-[#111418] dark:text-white">{{ $doc->name_ar }}</h3>
+                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ $doc->specialty_ar }}</p>
                         <a href="{{ route('booking') }}" class="mt-4 flex-1 rounded-xl bg-primary py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-600 text-center">حجز موعد</a>
                     </div>
                 </div>
-                @endforeach
+                @empty
+                <p class="text-gray-500 col-span-full text-center py-12">لا يوجد أطباء معروضون حالياً.</p>
+                @endforelse
             </div>
         </div>
     </section>
